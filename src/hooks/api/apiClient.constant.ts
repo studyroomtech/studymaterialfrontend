@@ -119,10 +119,6 @@ export const MATERIAL_PREVIEW_ACTION = 'preview';
 // endpoint, e.g. `/api/materials/:id/payment` (Req 12.4).
 export const MATERIAL_PAYMENT_ACTION = 'payment';
 
-// Sub-path appended to a material route to reach its Link Group unlock options,
-// e.g. `/api/materials/:id/unlock-options` — the Paid Materials whose purchase
-// unlocks a locked (free-but-grouped) material (linked-material-entitlement).
-export const MATERIAL_UNLOCK_OPTIONS_ACTION = 'unlock-options';
 
 // Sub-path for a material's public thumbnail list,
 // e.g. `/api/materials/:id/thumbnails` (not entitlement-gated).
