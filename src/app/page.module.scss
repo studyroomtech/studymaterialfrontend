@@ -630,73 +630,6 @@
   color: #fff;
 }
 
-// ---- Test cards ----------------------------------------------------------
-.testGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: 1.25rem;
-}
-
-.testCard {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  background: theme.color("surface");
-  border: 1px solid theme.color("border");
-  border-radius: theme.$radius-md;
-  padding: 1.25rem;
-}
-
-.testCardTop {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.stampFree,
-.stampPaid {
-  font-family: theme.$font-family-mono;
-  font-size: 0.625rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: theme.font-weight("semibold");
-  padding: 0.3125rem 0.625rem;
-  border-radius: 50px;
-  border: 1.5px dashed;
-  transform: rotate(-4deg);
-}
-
-.stampFree {
-  color: theme.color("success");
-  border-color: theme.color("success");
-  background: rgba(47, 122, 79, 0.06);
-}
-
-.stampPaid {
-  color: theme.color("gold");
-  border-color: theme.color("gold");
-  background: rgba(201, 154, 46, 0.08);
-}
-
-.testCardTitle {
-  font-family: theme.$font-family-display;
-  font-size: 1.125rem;
-  font-weight: theme.font-weight("semibold");
-  color: theme.color("ink");
-  margin: 0;
-  line-height: 1.3;
-}
-
-.testCardFree,
-.testCardPrice {
-  font-family: theme.$font-family-mono;
-  font-size: 0.8125rem;
-  color: theme.color("ink-soft");
-}
-
-.testCardFree {
-  color: theme.color("success");
-}
-
 // ---- Mobile: denser cards & sections (all content kept) ------------------
 @include mixins.respond-down("md") {
   .heroInner {
@@ -845,19 +778,6 @@
 
   .ctaBody {
     font-size: 0.8125rem;
-  }
-
-  .testGrid {
-    gap: 0.75rem;
-  }
-
-  .testCard {
-    padding: 0.9rem;
-    gap: 0.5rem;
-  }
-
-  .testCardTitle {
-    font-size: 1rem;
   }
 }
 

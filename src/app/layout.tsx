@@ -34,7 +34,7 @@ export function generateMetadata(): Metadata {
   return {
     title: "StudyForGovt — Government Exam Study Materials",
     description:
-      "Notes, previous papers, and test series for SSC, Railways, Banking, TSPSC, APPSC and other government exams — free and paid.",
+      "Notes and previous papers for SSC, Railways, Banking, TSPSC, APPSC and other government exams — free and paid.",
   };
 }
 

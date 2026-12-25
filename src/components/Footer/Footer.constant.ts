@@ -10,7 +10,7 @@ export const FOOTER_QUOTE =
 export const BRAND_NAME = "StudyForGovt";
 export const BRAND_MARK = "S";
 export const BRAND_TAGLINE =
-  "Study notes, past papers, and test series for India's government exams — organised, verified, and kept current.";
+  "Study notes and past papers for India's government exams — organised, verified, and kept current.";
 export const COPYRIGHT_LABEL = "© 2026 StudyForGovt. All rights reserved.";
 
 export const EXPLORE_LINKS = [
@@ -24,5 +24,4 @@ export const ACCOUNT_LINKS = [
   { label: "Log in", href: "/account" },
   { label: "Create account", href: "/account" },
   { label: "Cart", href: "/cart" },
-  { label: "My attempts", href: "/attempts" },
 ] as const;

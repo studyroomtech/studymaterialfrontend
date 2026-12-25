@@ -2,8 +2,8 @@
 
 // StudyMaterialTab component (Requirements 1.2, 10.5, 11.1, 11.5, 11.16).
 //
-// The content-management surface for an authenticated Admin, extracted from the
-// admin dashboard page so it can be composed beside the Test Series Tab. Every
+// The content-management surface for an authenticated Admin, rendered by the
+// admin dashboard page. Every
 // mutation is performed through the `useAdminMaterials` hook, which sends the
 // persisted role_admin Bearer token so only an Admin holding role_admin may
 // perform these Content Management Actions (Req 10.5, 11.16). An unauthenticated
