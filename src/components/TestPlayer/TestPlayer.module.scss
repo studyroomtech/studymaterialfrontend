@@ -1,0 +1,425 @@
+// TestPlayer styling — StudyForGovt.
+//
+// The player is a fixed, full-viewport column: top bar, tabs, a scrolling
+// body, the action bar. Only the body scrolls, so the countdowns and the
+// actions never leave the screen.
+
+@use "../../styles/theme" as theme;
+@use "../../styles/mixins" as mixins;
+
+// Tap targets are at least this tall.
+$tap-size: 2.75rem;
+
+.player {
+  @include mixins.flex(column, flex-start, stretch);
+
+  position: fixed;
+  inset: 0;
+  z-index: 100; // above the site navigation
+  background-color: theme.color("background");
+}
+
+// --- Top bar ---------------------------------------------------------------
+
+.topBar {
+  @include mixins.flex(row, space-between, center, theme.space("md"));
+
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  padding: theme.space("sm") theme.space("md");
+  background-color: theme.color("ink");
+
+  @include mixins.respond-up("md") {
+    padding-inline: theme.space("lg");
+  }
+}
+
+.title {
+  @include mixins.truncate;
+
+  flex: 1 1 8rem;
+  min-width: 0;
+  font-size: theme.font-size("lg");
+  color: theme.color("text-inverse");
+}
+
+.timers {
+  @include mixins.flex(row, flex-end, center, theme.space("lg"));
+
+  flex: 0 0 auto;
+}
+
+.timer {
+  @include mixins.flex(column, center, flex-end);
+}
+
+.timerLabel {
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("xs");
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: theme.color("border");
+}
+
+// Monospace and tabular digits: the value keeps its width as it counts down.
+.timerValue {
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("xl");
+  font-weight: theme.font-weight("semibold");
+  font-variant-numeric: tabular-nums;
+  line-height: theme.$line-height-heading;
+  color: theme.color("gold-bright");
+}
+
+// --- Section tabs ----------------------------------------------------------
+
+.tabs {
+  flex: 0 0 auto;
+  overflow-x: auto;
+  border-block-end: 1px solid theme.color("border");
+  background-color: theme.color("surface");
+}
+
+.tabList {
+  @include mixins.flex(row, flex-start, stretch);
+
+  margin: 0;
+  padding: 0 theme.space("sm");
+  list-style: none;
+}
+
+.tab {
+  @include mixins.flex(column, center, flex-start);
+
+  min-height: $tap-size;
+  padding: theme.space("sm") theme.space("md");
+  border: 0;
+  border-block-end: 3px solid transparent;
+  background-color: transparent;
+  color: theme.color("ink");
+  text-align: start;
+  white-space: nowrap;
+}
+
+.tab:focus-visible {
+  @include mixins.focus-ring;
+
+  outline-offset: -2px;
+}
+
+.tab:disabled {
+  cursor: not-allowed;
+  color: theme.color("ink-soft");
+}
+
+.tabActive {
+  border-block-end-color: theme.color("gold");
+  background-color: theme.color("surface-alt");
+}
+
+.tabTitle {
+  @include mixins.typography("sm", "semibold");
+}
+
+.tabState {
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("xs");
+  font-variant-numeric: tabular-nums;
+  color: theme.color("ink-soft");
+}
+
+// --- Body: question and number grid -----------------------------------------
+
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.layout {
+  @include mixins.container;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: theme.space("lg");
+  padding-block: theme.space("lg");
+
+  @include mixins.respond-up("lg") {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    align-items: start;
+  }
+}
+
+.question {
+  @include mixins.flex(column, flex-start, stretch, theme.space("md"));
+
+  min-width: 0;
+}
+
+.sectionMeta {
+  margin: 0;
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("xs");
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: theme.color("ink-soft");
+}
+
+.questionNumber {
+  font-size: theme.font-size("lg");
+}
+
+.questionText {
+  @include mixins.typography("lg", "regular");
+
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hint {
+  @include mixins.typography("sm", "medium");
+
+  padding: 0;
+  margin-block-end: theme.space("sm");
+  color: theme.color("ink-soft");
+}
+
+.options {
+  @include mixins.flex(column, flex-start, stretch, theme.space("sm"));
+}
+
+// The whole row is the tap target for its radio button or checkbox.
+.option {
+  @include mixins.flex(row, flex-start, flex-start, theme.space("md"));
+
+  min-height: 3.25rem;
+  padding: theme.space("md");
+  border: 1px solid theme.color("border-dark");
+  border-radius: theme.$radius-md;
+  background-color: theme.color("surface");
+  cursor: pointer;
+  transition:
+    border-color theme.$transition-base,
+    background-color theme.$transition-base;
+}
+
+.option:hover {
+  border-color: theme.color("ink");
+}
+
+.option:has(.optionInput:focus-visible) {
+  @include mixins.focus-ring;
+}
+
+// The native control shows the pick; the darker frame only reinforces it.
+.optionPicked {
+  border-color: theme.color("ink");
+  background-color: theme.color("surface-alt");
+  box-shadow: inset 0 0 0 1px theme.color("ink");
+}
+
+.optionInput {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem 0 0;
+  accent-color: theme.color("ink");
+  cursor: pointer;
+}
+
+.optionText {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.grid {
+  @include mixins.flex(column, flex-start, stretch, theme.space("sm"));
+
+  padding: theme.space("md");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-md;
+  background-color: theme.color("surface");
+}
+
+.gridTitle {
+  font-size: theme.font-size("md");
+}
+
+.gridSummary {
+  @include mixins.typography("sm", "regular");
+
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  color: theme.color("ink-soft");
+}
+
+.gridList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax($tap-size, 1fr));
+  gap: theme.space("sm");
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  width: 100%;
+  min-height: $tap-size;
+  border: 1px solid theme.color("border-dark");
+  border-radius: theme.$radius-sm;
+  background-color: theme.color("surface");
+  color: theme.color("ink");
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("sm");
+  font-variant-numeric: tabular-nums;
+}
+
+.cell:focus-visible {
+  @include mixins.focus-ring;
+}
+
+// Answered: filled. Not answered: outlined. Current: a bar along the bottom.
+// The three differ by shape and fill, and each cell says its state in its label.
+.cellAnswered {
+  border-color: theme.color("ink");
+  background-color: theme.color("ink");
+  color: theme.color("text-inverse");
+}
+
+.cellCurrent {
+  box-shadow: inset 0 -0.375rem 0 theme.color("gold");
+  font-weight: theme.font-weight("bold");
+}
+
+.legend {
+  @include mixins.flex(row, flex-start, center, theme.space("md"));
+
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: theme.font-size("xs");
+  color: theme.color("ink-soft");
+}
+
+.legendItem {
+  @include mixins.flex(row, flex-start, center, theme.space("xs"));
+}
+
+.swatch {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid theme.color("border-dark");
+  border-radius: theme.$radius-sm;
+  background-color: theme.color("surface");
+}
+
+// --- Inline failure message and action bar ------------------------------------
+
+.notice {
+  @include mixins.typography("sm", "medium");
+
+  flex: 0 0 auto;
+  margin: 0;
+  padding: theme.space("sm") theme.space("md");
+  border-block-start: 1px solid theme.color("danger");
+  background-color: theme.color("surface");
+  color: theme.color("danger");
+}
+
+.actions {
+  @include mixins.flex(row, space-between, center, theme.space("sm"));
+
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  padding: theme.space("sm") theme.space("md");
+  border-block-start: 1px solid theme.color("border");
+  background-color: theme.color("surface");
+
+  @include mixins.respond-up("md") {
+    padding-inline: theme.space("lg");
+  }
+}
+
+.actionGroup {
+  @include mixins.flex(row, flex-start, center, theme.space("sm"));
+
+  flex: 1 1 auto;
+}
+
+.actionGroup:last-child {
+  justify-content: flex-end;
+}
+
+.actionButton {
+  min-height: $tap-size;
+}
+
+// On a phone each group takes a row and its two buttons share it.
+@include mixins.respond-down("sm") {
+  .actionGroup .actionButton {
+    flex: 1 1 0;
+    padding-inline: theme.space("sm");
+  }
+}
+
+// --- Cover and confirmation ----------------------------------------------------
+
+.panelWrap {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: theme.space("lg") theme.space("md");
+}
+
+// `margin: auto` centres the panel and still lets a tall one scroll from its top.
+.panel {
+  @include mixins.flex(column, flex-start, stretch, theme.space("md"));
+
+  width: 100%;
+  max-width: 32rem;
+  margin: auto;
+  padding: theme.space("xl");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-lg;
+  background-color: theme.color("surface");
+  box-shadow: theme.$shadow-md;
+
+  @include mixins.respond-down("sm") {
+    padding: theme.space("lg");
+  }
+}
+
+.panelTitle {
+  font-size: theme.font-size("xl");
+}
+
+.panelText {
+  margin: 0;
+}
+
+.panelNote {
+  @include mixins.typography("sm", "medium");
+
+  margin: 0;
+  padding: theme.space("sm") theme.space("md");
+  border-inline-start: 3px solid theme.color("warning");
+  background-color: theme.color("surface-alt");
+}
+
+.panelActions {
+  @include mixins.flex(row, flex-end, center, theme.space("sm"));
+
+  flex-wrap: wrap;
+}

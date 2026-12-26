@@ -1,0 +1,127 @@
+// TestSeriesCard styling — StudyForGovt.
+
+@use "../../styles/theme" as theme;
+@use "../../styles/mixins" as mixins;
+
+.card {
+  @include mixins.flex(column, flex-start, stretch, theme.space("md"));
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: theme.space("lg");
+  background-color: theme.color("surface");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-md;
+  transition:
+    box-shadow theme.$transition-base,
+    border-color theme.$transition-base,
+    transform theme.$transition-base;
+}
+
+.card:hover {
+  box-shadow: theme.$shadow-md;
+  border-color: theme.color("border-dark");
+  transform: translateY(-2px);
+}
+
+.top {
+  @include mixins.flex(row, space-between, center, theme.space("sm"));
+
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("xs");
+  font-weight: theme.font-weight("semibold");
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-block: theme.space("xs");
+  padding-inline: theme.space("sm");
+  border-radius: theme.$radius-sm;
+  background-color: theme.color("paper-2");
+  color: theme.color("ink-soft");
+}
+
+// Badge tones, keyed by the series' `access` value. `free` keeps the base tone.
+.locked {
+  background-color: theme.color("gold-bright");
+  color: theme.color("ink");
+}
+
+.owned {
+  background-color: rgba(47, 122, 79, 0.06);
+  color: theme.color("success");
+}
+
+.content {
+  @include mixins.flex(column, flex-start, stretch, theme.space("xs"));
+
+  flex: 1 1 auto;
+}
+
+.title {
+  font-family: theme.$font-family-display;
+  font-size: theme.font-size("lg");
+  font-weight: theme.font-weight("semibold");
+  line-height: theme.$line-height-heading;
+  margin: 0;
+  color: theme.color("ink");
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+// Stretch the title link over the whole card so the card is one click target.
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: theme.$radius-md;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  @include mixins.focus-ring;
+}
+
+.description {
+  @include mixins.typography("sm", "regular");
+
+  margin: 0;
+  color: theme.color("ink-soft");
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.footer {
+  @include mixins.flex(row, space-between, center, theme.space("md"));
+
+  flex-wrap: wrap;
+  padding-top: theme.space("md");
+  border-top: 1px solid theme.color("border");
+}
+
+.count {
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("xs");
+  font-weight: theme.font-weight("medium");
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: theme.color("ink-soft");
+}
+
+// Above the stretched title link, so it takes its own clicks.
+.buy {
+  position: relative;
+  z-index: 1;
+}

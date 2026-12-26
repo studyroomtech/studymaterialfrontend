@@ -1,0 +1,54 @@
+// Styling for the test result page — StudyForGovt.
+
+@use "../../../../styles/theme" as theme;
+@use "../../../../styles/mixins" as mixins;
+
+.page {
+  @include mixins.container;
+  @include mixins.flex(column, flex-start, stretch, theme.space("lg"));
+
+  max-width: 52rem;
+  padding-block: theme.space("xl");
+}
+
+.backLink {
+  align-self: flex-start;
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("sm");
+  font-weight: theme.font-weight("medium");
+  letter-spacing: 0.02em;
+  color: theme.color("ink");
+}
+
+.backLink:hover {
+  color: theme.color("gold");
+  text-decoration: underline;
+}
+
+.notice {
+  @include mixins.flex(column, flex-start, flex-start, theme.space("sm"));
+
+  padding: theme.space("lg");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-md;
+  background-color: theme.color("surface");
+}
+
+.noticeTitle {
+  font-size: theme.font-size("xl");
+}
+
+.noticeMessage {
+  margin: 0;
+  color: theme.color("ink-soft");
+}
+
+.noticeLink {
+  font-weight: theme.font-weight("semibold");
+  color: theme.color("ink");
+  text-decoration: underline;
+}
+
+.noticeLink:hover {
+  color: theme.color("ink-2");
+}

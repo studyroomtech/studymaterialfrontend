@@ -79,9 +79,14 @@ export async function httpRequest<T>(
     }
   }
 
+  // A caller that cancelled its own request (a React effect cleaning up when
+  // its inputs change) has moved on: that is not a failure to tell the user
+  // about. A timeout is still reported.
+  const cancelledByCaller = externalSignal?.aborted === true && !timedOut;
+
   // Surface any failure as a global error toast unless the caller opts out
   // because it renders its own inline error (Req 8.1 — "whenever an API fails").
-  if (!result.ok && !suppressErrorToast) {
+  if (!result.ok && !suppressErrorToast && !cancelledByCaller) {
     emitToast({ message: result.error.message, variant: 'error' });
   }
 

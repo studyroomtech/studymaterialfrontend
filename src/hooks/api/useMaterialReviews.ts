@@ -13,6 +13,9 @@
 // refetch after the caller submits or deletes a review, and a change to the
 // token refetches so a fresh sign-in re-resolves the caller. Passing an
 // empty/`null` id leaves the hook idle.
+//
+// `basePath` is the route the id hangs off. It defaults to the materials route;
+// a test series passes `/api/test-series`, whose reviews have the same shape.
 
 import { buildApiUrl } from './apiClient';
 import { API_ROUTES, MATERIAL_REVIEWS_ACTION } from './apiClient.constant';
@@ -23,13 +26,14 @@ import { useAccessToken } from '../useAccessToken';
 export const useMaterialReviews = (
   materialId: string | null,
   reloadKey = 0,
+  basePath: string = API_ROUTES.material,
 ): AsyncState<MaterialReviewsResult> => {
   const { token } = useAccessToken();
 
   const baseUrl =
     materialId !== null && materialId.length > 0
       ? buildApiUrl(
-          `${API_ROUTES.material}/${encodeURIComponent(
+          `${basePath}/${encodeURIComponent(
             materialId,
           )}/${MATERIAL_REVIEWS_ACTION}`,
         )

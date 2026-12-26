@@ -19,6 +19,9 @@
 // A single-material "Pay to unlock" is just a one-item checkout. A `401` on
 // initiate means no User Record could be resolved: the token is cleared and the
 // Download Gate re-opens (Req 6.10).
+//
+// A test series is bought through the same flow: `startSeriesCheckout` posts
+// `{ testSeriesIds: [id] }` to the same initiate route instead of material ids.
 
 import { useCallback, useMemo, useRef, useState } from 'react';
 
@@ -42,6 +45,7 @@ import {
 } from './usePayment.constant';
 import type {
   GateTokenResponse,
+  PaymentInitiateRequest,
   PaymentInitiateResponse,
   PaymentPhase,
   PaymentVerifyResponse,
@@ -61,6 +65,7 @@ export const usePayment = (): UsePaymentResult => {
   const [phase, setPhase] = useState<PaymentPhase>(PAYMENT_PHASE.idle);
   const [order, setOrder] = useState<PaymentOrderDetails | null>(null);
   const [activeMaterialIds, setActiveMaterialIds] = useState<string[]>([]);
+  const [activeSeriesId, setActiveSeriesId] = useState<string | null>(null);
   const [error, setError] = useState<HttpError | null>(null);
   const [failureMessage, setFailureMessage] = useState<string | undefined>(
     undefined,
@@ -69,14 +74,18 @@ export const usePayment = (): UsePaymentResult => {
   const [requirePassword, setRequirePassword] = useState<boolean>(false);
   const [isSubmittingGate, setIsSubmittingGate] = useState<boolean>(false);
 
-  // The materials awaiting checkout while the Download Gate collects the
+  // The initiate request awaiting checkout while the Download Gate collects the
   // learner's details; resumed once a valid token is obtained (Req 6.10).
-  const pendingMaterialIdsRef = useRef<string[] | null>(null);
+  const pendingRequestRef = useRef<PaymentInitiateRequest | null>(null);
 
   // POST `/api/payments/initiate` to create a Razorpay order + Payment Record
-  // for the whole cart, then open the PaymentModal (Req 12.4, 12.5).
+  // for the whole cart (or one test series), then open the PaymentModal
+  // (Req 12.4, 12.5).
   const initiatePayment = useCallback(
-    async (materialIds: string[], accessToken: string): Promise<void> => {
+    async (
+      request: PaymentInitiateRequest,
+      accessToken: string,
+    ): Promise<void> => {
       setPhase(PAYMENT_PHASE.initiating);
       setError(null);
       setFailureMessage(undefined);
@@ -90,12 +99,12 @@ export const usePayment = (): UsePaymentResult => {
             ...JSON_HEADERS,
             Authorization: `Bearer ${accessToken}`,
           },
-          body: JSON.stringify({ studyMaterialIds: materialIds }),
+          body: JSON.stringify(request),
         },
       );
 
       if (result.ok) {
-        pendingMaterialIdsRef.current = null;
+        pendingRequestRef.current = null;
         setOrder({
           razorpayOrderId: result.data.razorpayOrderId,
           amount: result.data.amount,
@@ -110,7 +119,7 @@ export const usePayment = (): UsePaymentResult => {
       // re-open the Download Gate so the Learner re-identifies (Req 6.10).
       if (result.error.status === PAYMENT_AUTH_REQUIRED_STATUS) {
         clearToken();
-        pendingMaterialIdsRef.current = materialIds;
+        pendingRequestRef.current = request;
         setPhase(PAYMENT_PHASE.gate);
         return;
       }
@@ -124,31 +133,43 @@ export const usePayment = (): UsePaymentResult => {
     [clearToken],
   );
 
-  const startCheckout = useCallback(
-    (materialIds: string[]): void => {
-      setActiveMaterialIds(materialIds);
+  // Shared start of the material and series checkouts. `null` means there is
+  // nothing to buy: the last outcome is cleared and nothing else happens.
+  const beginCheckout = useCallback(
+    (request: PaymentInitiateRequest | null): void => {
       setError(null);
       setFailureMessage(undefined);
       setGateError(undefined);
       setRequirePassword(false);
 
-      if (materialIds.length === 0) {
+      if (request === null) {
         return;
       }
 
       // A valid Access Token lets initiation proceed without the gate (Req 12.4).
       if (hasValidToken && token !== null) {
-        pendingMaterialIdsRef.current = materialIds;
-        void initiatePayment(materialIds, token);
+        pendingRequestRef.current = request;
+        void initiatePayment(request, token);
         return;
       }
 
       // No valid token: surface the Download Gate and defer initiation so a
       // User Record (email) exists before a Payment is created (Req 6.1, 6.10).
-      pendingMaterialIdsRef.current = materialIds;
+      pendingRequestRef.current = request;
       setPhase(PAYMENT_PHASE.gate);
     },
     [hasValidToken, token, initiatePayment],
+  );
+
+  const startCheckout = useCallback(
+    (materialIds: string[]): void => {
+      setActiveMaterialIds(materialIds);
+      setActiveSeriesId(null);
+      beginCheckout(
+        materialIds.length > 0 ? { studyMaterialIds: materialIds } : null,
+      );
+    },
+    [beginCheckout],
   );
 
   const startPayment = useCallback(
@@ -156,6 +177,15 @@ export const usePayment = (): UsePaymentResult => {
       startCheckout([materialId]);
     },
     [startCheckout],
+  );
+
+  const startSeriesCheckout = useCallback(
+    (seriesId: string): void => {
+      setActiveMaterialIds([]);
+      setActiveSeriesId(seriesId);
+      beginCheckout({ testSeriesIds: [seriesId] });
+    },
+    [beginCheckout],
   );
 
   const submitGate = useCallback(
@@ -195,9 +225,9 @@ export const usePayment = (): UsePaymentResult => {
       setRequirePassword(false);
       setToken(result.data.accessToken);
 
-      const materialIds = pendingMaterialIdsRef.current;
-      if (materialIds !== null && materialIds.length > 0) {
-        void initiatePayment(materialIds, result.data.accessToken);
+      const request = pendingRequestRef.current;
+      if (request !== null) {
+        void initiatePayment(request, result.data.accessToken);
       } else {
         setPhase(PAYMENT_PHASE.idle);
       }
@@ -206,7 +236,7 @@ export const usePayment = (): UsePaymentResult => {
   );
 
   const cancelGate = useCallback((): void => {
-    pendingMaterialIdsRef.current = null;
+    pendingRequestRef.current = null;
     setGateError(undefined);
     setRequirePassword(false);
     setPhase(PAYMENT_PHASE.idle);
@@ -266,10 +296,11 @@ export const usePayment = (): UsePaymentResult => {
   }, []);
 
   const reset = useCallback((): void => {
-    pendingMaterialIdsRef.current = null;
+    pendingRequestRef.current = null;
     setPhase(PAYMENT_PHASE.idle);
     setOrder(null);
     setActiveMaterialIds([]);
+    setActiveSeriesId(null);
     setError(null);
     setFailureMessage(undefined);
     setGateError(undefined);
@@ -285,8 +316,10 @@ export const usePayment = (): UsePaymentResult => {
     () => ({
       startPayment,
       startCheckout,
+      startSeriesCheckout,
       activeMaterialId,
       activeMaterialIds,
+      activeSeriesId,
       phase,
       isGateOpen,
       isSubmittingGate,
@@ -309,8 +342,10 @@ export const usePayment = (): UsePaymentResult => {
     [
       startPayment,
       startCheckout,
+      startSeriesCheckout,
       activeMaterialId,
       activeMaterialIds,
+      activeSeriesId,
       phase,
       isGateOpen,
       isSubmittingGate,

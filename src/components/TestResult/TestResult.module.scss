@@ -1,0 +1,290 @@
+// TestResult styling — StudyForGovt.
+
+@use "../../styles/theme" as theme;
+@use "../../styles/mixins" as mixins;
+
+@mixin small-caps {
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("xs");
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.root {
+  @include mixins.flex(column, flex-start, stretch, theme.space("xl"));
+}
+
+.header {
+  @include mixins.flex(column, flex-start, stretch, theme.space("xs"));
+}
+
+.eyebrow {
+  @include small-caps;
+
+  margin: 0;
+  color: theme.color("ink-soft");
+}
+
+.title {
+  font-size: theme.font-size("2xl");
+}
+
+// --- Score and counts --------------------------------------------------------
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: theme.space("sm");
+
+  @include mixins.respond-up("md") {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+}
+
+.score {
+  @include mixins.flex(column, center, flex-start, theme.space("xs"));
+
+  margin: 0;
+  padding: theme.space("lg");
+  border-radius: theme.$radius-md;
+  background-color: theme.color("ink");
+  color: theme.color("text-inverse");
+}
+
+.scoreLabel {
+  @include small-caps;
+
+  color: theme.color("border");
+}
+
+.scoreValue {
+  font-family: theme.$font-family-display;
+  font-size: theme.font-size("3xl");
+  font-weight: theme.font-weight("semibold");
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: theme.color("gold-bright");
+}
+
+.scoreTotal {
+  font-size: theme.font-size("sm");
+  font-variant-numeric: tabular-nums;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: theme.space("sm");
+  margin: 0;
+
+  @include mixins.respond-up("lg") {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  @include mixins.flex(column, center, flex-start, theme.space("xs"));
+
+  padding: theme.space("md");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-md;
+  background-color: theme.color("surface");
+}
+
+.statLabel {
+  @include small-caps;
+
+  color: theme.color("ink-soft");
+}
+
+.statValue {
+  margin: 0;
+  font-family: theme.$font-family-display;
+  font-size: theme.font-size("xl");
+  font-weight: theme.font-weight("semibold");
+  font-variant-numeric: tabular-nums;
+  line-height: theme.$line-height-heading;
+  color: theme.color("ink");
+}
+
+// --- Per-section table ---------------------------------------------------------
+
+.block {
+  @include mixins.flex(column, flex-start, stretch, theme.space("md"));
+}
+
+.blockHeading {
+  font-size: theme.font-size("xl");
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-md;
+  background-color: theme.color("surface");
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: theme.font-size("sm");
+}
+
+.table th,
+.table td {
+  padding: theme.space("sm") theme.space("md");
+  border-block-end: 1px solid theme.color("border");
+  font-weight: theme.font-weight("medium");
+  text-align: start;
+  color: theme.color("ink");
+}
+
+.table thead th {
+  @include small-caps;
+
+  background-color: theme.color("surface-alt");
+  color: theme.color("ink-soft");
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.table .numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+// --- Questions -------------------------------------------------------------------
+
+.questions {
+  @include mixins.flex(column, flex-start, stretch, theme.space("md"));
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.question {
+  @include mixins.flex(column, flex-start, stretch, theme.space("md"));
+
+  padding: theme.space("md");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-md;
+  background-color: theme.color("surface");
+
+  @include mixins.respond-up("md") {
+    padding: theme.space("lg");
+  }
+}
+
+.questionHeader {
+  @include mixins.flex(row, flex-start, center, theme.space("sm"));
+
+  flex-wrap: wrap;
+}
+
+.questionNumber {
+  @include small-caps;
+
+  color: theme.color("ink-soft");
+}
+
+.marks {
+  margin-inline-start: auto;
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("sm");
+  font-weight: theme.font-weight("semibold");
+  font-variant-numeric: tabular-nums;
+  color: theme.color("ink");
+}
+
+.questionText {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.options {
+  @include mixins.flex(column, flex-start, stretch, theme.space("sm"));
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  @include mixins.flex(row, flex-start, center, theme.space("sm"));
+
+  flex-wrap: wrap;
+  padding: theme.space("sm") theme.space("md");
+  border: 1px solid theme.color("border");
+  border-inline-start-width: 4px;
+  border-radius: theme.$radius-sm;
+}
+
+.optionCorrect {
+  border-color: theme.color("success");
+  background-color: rgba(theme.color("success"), 0.07);
+}
+
+.optionWrong {
+  border-color: theme.color("danger");
+  background-color: rgba(theme.color("danger"), 0.05);
+}
+
+.optionText {
+  flex: 1 1 12rem;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// A written verdict. `.correct` and `.wrong` only tint it; "Not answered"
+// keeps the neutral colour.
+.tag {
+  @include small-caps;
+
+  flex: 0 0 auto;
+  padding: 0.125rem theme.space("sm");
+  border: 1px solid currentcolor;
+  border-radius: theme.$radius-sm;
+  background-color: theme.color("surface");
+  font-weight: theme.font-weight("semibold");
+  white-space: nowrap;
+  color: theme.color("ink-soft");
+}
+
+.correct {
+  color: theme.color("success");
+}
+
+.wrong {
+  color: theme.color("danger");
+}
+
+.explanation {
+  @include mixins.flex(column, flex-start, stretch, theme.space("xs"));
+
+  padding: theme.space("md");
+  border-inline-start: 3px solid theme.color("gold");
+  border-radius: theme.$radius-sm;
+  background-color: theme.color("surface-alt");
+}
+
+.explanationHeading {
+  @include small-caps;
+
+  font-weight: theme.font-weight("semibold");
+  color: theme.color("ink-soft");
+}
+
+.explanationText {
+  @include mixins.typography("sm", "regular");
+
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

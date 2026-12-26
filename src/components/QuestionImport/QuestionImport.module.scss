@@ -1,0 +1,150 @@
+// QuestionImport styling.
+
+@use "../../styles/theme" as theme;
+@use "../../styles/mixins" as mixins;
+@use "../TestEditor/adminTest" as admin;
+
+.root {
+  @include admin.stack("md");
+
+  padding: theme.space("md");
+  background-color: theme.color("paper");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-sm;
+}
+
+.muted {
+  @include admin.muted;
+}
+
+.field {
+  @include admin.field;
+}
+
+.label {
+  @include admin.label;
+}
+
+// One click selects the whole line, ready to copy.
+.header {
+  padding: theme.space("sm");
+  overflow-wrap: anywhere;
+  user-select: all;
+  color: theme.color("ink");
+  background-color: theme.color("surface");
+  border: 1px dashed theme.color("border-dark");
+  border-radius: theme.$radius-sm;
+}
+
+.textarea {
+  @include admin.control;
+
+  font-family: theme.$font-family-mono;
+  resize: vertical;
+}
+
+.file {
+  @include admin.control;
+}
+
+.hint {
+  @include mixins.typography("xs");
+
+  margin: 0;
+  color: theme.color("ink-soft");
+}
+
+.actions {
+  @include admin.row;
+}
+
+.preview {
+  @include admin.stack;
+}
+
+.problems {
+  @include admin.banner("danger");
+
+  padding-inline-start: theme.space("xl");
+}
+
+.stats {
+  @include admin.stats;
+}
+
+// Wide tables scroll sideways here instead of stretching the page.
+.tableBox {
+  max-height: 28rem;
+  overflow: auto;
+  background-color: theme.color("surface");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-sm;
+}
+
+.table {
+  @include mixins.typography("sm");
+
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: theme.space("sm");
+    text-align: start;
+    vertical-align: top;
+    border-block-end: 1px solid theme.color("border");
+  }
+
+  th {
+    @include admin.label;
+
+    position: sticky;
+    top: 0;
+    background-color: theme.color("paper-2");
+  }
+}
+
+// A row that cannot be imported: a red bar on its edge and its reasons in the
+// Status column.
+.badRow {
+  background-color: rgba(theme.color("danger"), 0.06);
+
+  td:first-child {
+    box-shadow: inset 4px 0 0 theme.color("danger");
+  }
+}
+
+.typed {
+  @include admin.typed-text;
+}
+
+.explanation {
+  @include admin.typed-text;
+
+  margin-block-start: theme.space("xs");
+  color: theme.color("ink-soft");
+}
+
+.options {
+  margin: 0;
+  padding-inline-start: theme.space("lg");
+  list-style: upper-alpha;
+}
+
+.correctTag {
+  @include admin.tag("success");
+
+  margin-inline-start: theme.space("sm");
+}
+
+.ready {
+  @include admin.tag("success");
+}
+
+.rowProblems {
+  margin: 0;
+  padding-inline-start: theme.space("md");
+  font-weight: theme.font-weight("medium");
+  color: theme.color("danger");
+}

@@ -14,4 +14,17 @@ export interface ReviewsSectionProps {
    * review" copy shown to a signed-in learner who is not yet entitled.
    */
   isPaid: boolean;
+  /**
+   * API route the id hangs off: reviews live at `<reviewsBasePath>/:id/reviews`.
+   * Defaults to the materials route. A test series passes `/api/test-series`
+   * (its id goes in `materialId`).
+   */
+  reviewsBasePath?: string;
+  /**
+   * API route for an admin removing any review: `<adminReviewsPath>/:reviewId`.
+   * Defaults to the material reviews route.
+   */
+  adminReviewsPath?: string;
+  /** What is being reviewed, as named in the copy. Defaults to "material". */
+  noun?: string;
 }

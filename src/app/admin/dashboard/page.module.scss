@@ -1,0 +1,44 @@
+// Admin dashboard styling: the tab bar above the open tab. It follows the
+// links of the site navigation, which it sits under.
+
+@use "../../../styles/theme" as theme;
+@use "../../../styles/mixins" as mixins;
+
+.tabs {
+  background-color: theme.color("paper");
+  border-block-end: 1px solid theme.color("border");
+}
+
+.tabList {
+  @include mixins.container;
+  @include mixins.flex(row, flex-start, stretch, theme.space("lg"));
+}
+
+.tab,
+.tabOpen {
+  font-size: 0.90625rem;
+  font-weight: theme.font-weight("medium");
+  padding: theme.space("md") 0;
+  color: theme.color("ink-soft");
+  background: none;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  transition:
+    color theme.$transition-base,
+    border-color theme.$transition-base;
+
+  &:hover {
+    color: theme.color("ink");
+    border-block-end-color: theme.color("gold");
+  }
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+}
+
+.tabOpen {
+  font-weight: theme.font-weight("semibold");
+  color: theme.color("ink");
+  border-block-end-color: theme.color("gold");
+}

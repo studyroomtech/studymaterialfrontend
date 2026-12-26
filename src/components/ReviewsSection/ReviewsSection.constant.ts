@@ -15,9 +15,12 @@ export const SIGN_IN_TO_REVIEW = "Sign in to write a review";
 /** Short action label on the sign-in button. */
 export const SIGN_IN_LABEL = "Sign in";
 
+/** What is being reviewed, as named in the copy below, unless a prop says otherwise. */
+export const DEFAULT_REVIEW_SUBJECT = "material";
+
 /** Copy shown when a signed-in learner must unlock a Paid Material first. */
-export const UNLOCK_TO_REVIEW =
-  "Unlock this material to rate and review it.";
+export const unlockToReview = (noun: string): string =>
+  `Unlock this ${noun} to rate and review it.`;
 
 /** Form labels and actions. */
 export const RATING_FIELD_LABEL = "Your rating";
@@ -34,7 +37,8 @@ export const CANCEL_EDIT_LABEL = "Cancel";
 export const RATING_REQUIRED_MESSAGE = "Please choose a rating from 1 to 5.";
 
 /** Empty-list copy. */
-export const BE_FIRST_TO_REVIEW = "Be the first to review this material.";
+export const beFirstToReview = (noun: string): string =>
+  `Be the first to review this ${noun}.`;
 
 /** Maximum review body length (mirrors the Backend bound). */
 export const REVIEW_BODY_MAX_LENGTH = 2000;

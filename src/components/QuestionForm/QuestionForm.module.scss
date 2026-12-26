@@ -1,0 +1,79 @@
+// QuestionForm styling.
+
+@use "../../styles/theme" as theme;
+@use "../../styles/mixins" as mixins;
+@use "../TestEditor/adminTest" as admin;
+
+.form {
+  @include admin.stack("md");
+
+  padding: theme.space("md");
+  background-color: theme.color("paper");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-sm;
+}
+
+.field {
+  @include admin.field;
+}
+
+.label,
+.legend {
+  @include admin.label;
+}
+
+.legend {
+  padding: 0;
+  margin-block-end: theme.space("sm");
+}
+
+.textarea {
+  @include admin.control;
+
+  resize: vertical;
+}
+
+.hint {
+  @include mixins.typography("xs");
+
+  margin: 0;
+  color: theme.color("ink-soft");
+}
+
+.options {
+  @include admin.stack;
+
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+// An option's text, its Correct marker and its Remove button. The marker and
+// the button drop under the text on a phone.
+.option {
+  @include mixins.flex(row, flex-start, flex-end, theme.space("sm"));
+
+  flex-wrap: wrap;
+}
+
+.optionText {
+  flex: 1 1 14rem;
+}
+
+.correct {
+  // As tall as the text field beside it, so the two line up.
+  min-height: 2.75rem;
+
+  @include admin.check;
+}
+
+.actions {
+  @include admin.row;
+}
+
+.problem {
+  @include mixins.typography("xs", "medium");
+
+  margin: 0;
+  color: theme.color("danger");
+}

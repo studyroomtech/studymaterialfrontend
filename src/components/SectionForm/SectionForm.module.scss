@@ -1,0 +1,36 @@
+// SectionForm styling.
+
+@use "../../styles/theme" as theme;
+@use "../TestEditor/adminTest" as admin;
+
+.form {
+  @include admin.stack;
+}
+
+// Answer type, marks, negative mark and time limit: side by side when there is
+// room, one under the other on a phone.
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  align-items: start;
+  gap: theme.space("sm");
+}
+
+.field {
+  @include admin.field;
+}
+
+.label {
+  @include admin.label;
+}
+
+.select {
+  @include admin.control;
+
+  // Match the height of the Input fields beside it.
+  padding-block: 0.75rem;
+}
+
+.actions {
+  @include admin.row;
+}

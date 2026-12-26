@@ -33,6 +33,15 @@ export interface PaymentInitiateResponse {
 }
 
 /**
+ * Request body of `POST /api/payments/initiate`: the Paid Materials and/or test
+ * series to buy in one Razorpay order.
+ */
+export interface PaymentInitiateRequest {
+  studyMaterialIds?: string[];
+  testSeriesIds?: string[];
+}
+
+/**
  * Request body of `POST /api/payments/verify`. Carries the fields Razorpay
  * returns on a completed payment so the Backend API can perform server-side
  * Payment Signature Verification; the client "success" claim is never trusted
@@ -87,10 +96,17 @@ export interface UsePaymentResult {
    * order (Free / already-entitled items are dropped server-side).
    */
   startCheckout: (materialIds: string[]) => void;
+  /**
+   * Begin a Payment for one paid test series. Same flow as {@link startPayment}
+   * (token, else Download Gate, then Razorpay Checkout and verification).
+   */
+  startSeriesCheckout: (seriesId: string) => void;
   /** The Paid Material a Payment is currently in progress for, or `null`. */
   activeMaterialId: string | null;
   /** All Paid Materials the in-progress Payment covers (the cart). */
   activeMaterialIds: string[];
+  /** The test series a Payment is currently in progress for, or `null`. */
+  activeSeriesId: string | null;
   /** The current phase of the Payment orchestration. */
   phase: PaymentPhase;
 

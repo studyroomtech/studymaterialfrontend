@@ -1,6 +1,8 @@
 "use client";
 
 // ReviewsSection — ratings & reviews for a Study Material (detail page).
+// Also used for a test series: the optional `reviewsBasePath`,
+// `adminReviewsPath` and `noun` props point it at the series routes and wording.
 //
 // Renders three things:
 //   1. An aggregate header (average stars + count).
@@ -34,8 +36,9 @@ import type { MaterialReview } from "@/hooks/api/apiHooks.types";
 import styles from "./ReviewsSection.module.scss";
 import {
   ADMIN_REMOVE_LABEL,
-  BE_FIRST_TO_REVIEW,
+  beFirstToReview,
   CANCEL_EDIT_LABEL,
+  DEFAULT_REVIEW_SUBJECT,
   DELETE_LABEL,
   DOWNLOADS_GATE_ROUTE,
   EDIT_LABEL,
@@ -50,7 +53,7 @@ import {
   SIGN_IN_LABEL,
   SIGN_IN_TO_REVIEW,
   SUBMIT_LABEL,
-  UNLOCK_TO_REVIEW,
+  unlockToReview,
   UPDATE_LABEL,
 } from "./ReviewsSection.constant";
 import type { ReviewsSectionProps } from "./ReviewsSection.types";
@@ -73,12 +76,26 @@ function formatDate(iso: string): string {
   });
 }
 
-function ReviewsSection({ materialId, isPaid }: ReviewsSectionProps) {
+function ReviewsSection({
+  materialId,
+  isPaid,
+  reviewsBasePath,
+  adminReviewsPath = ADMIN_API_ROUTES.reviews,
+  noun = DEFAULT_REVIEW_SUBJECT,
+}: ReviewsSectionProps) {
   const { token, hasValidToken, isAdmin, setToken } = useAccessToken();
 
   const [reloadKey, setReloadKey] = useState<number>(0);
-  const { data, isLoading } = useMaterialReviews(materialId, reloadKey);
-  const { submit, remove, isSubmitting, error } = useSubmitReview(materialId);
+  const { data, isLoading } = useMaterialReviews(
+    materialId,
+    reloadKey,
+    reviewsBasePath,
+  );
+  const { submit, remove, isSubmitting, error } = useSubmitReview(
+    materialId,
+    reviewsBasePath,
+    noun,
+  );
 
   const myReview = data?.myReview ?? null;
   const canReview = data?.canReview ?? false;
@@ -156,7 +173,7 @@ function ReviewsSection({ materialId, isPaid }: ReviewsSectionProps) {
     }
     setAdminDeletingId(reviewId);
     const result = await httpRequest<unknown>(
-      buildApiUrl(`${ADMIN_API_ROUTES.reviews}/${encodeURIComponent(reviewId)}`),
+      buildApiUrl(`${adminReviewsPath}/${encodeURIComponent(reviewId)}`),
       {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
@@ -240,7 +257,7 @@ function ReviewsSection({ materialId, isPaid }: ReviewsSectionProps) {
       ) : null}
 
       {hasValidToken && !canReview ? (
-        <p className={styles.lockedNote}>{isPaid ? UNLOCK_TO_REVIEW : ""}</p>
+        <p className={styles.lockedNote}>{isPaid ? unlockToReview(noun) : ""}</p>
       ) : null}
 
       {showMyReviewCard && myReview !== null ? (
@@ -335,7 +352,7 @@ function ReviewsSection({ materialId, isPaid }: ReviewsSectionProps) {
       ) : null}
 
       {data !== null && reviews.length === 0 ? (
-        <p className={styles.empty}>{BE_FIRST_TO_REVIEW}</p>
+        <p className={styles.empty}>{beFirstToReview(noun)}</p>
       ) : null}
 
       {reviews.length > 0 ? (

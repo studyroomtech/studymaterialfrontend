@@ -1,0 +1,99 @@
+// Styling for the My Tests page — StudyForGovt.
+
+@use "../../styles/theme" as theme;
+@use "../../styles/mixins" as mixins;
+
+.main {
+  @include mixins.container;
+  @include mixins.flex(column, flex-start, stretch, theme.space("lg"));
+
+  padding-block: theme.space("xl");
+}
+
+.header {
+  @include mixins.flex(column, flex-start, stretch, theme.space("xs"));
+}
+
+.title {
+  font-family: theme.$font-family-display;
+  font-size: theme.font-size("2xl");
+  font-weight: theme.font-weight("semibold");
+  line-height: theme.$line-height-heading;
+  margin: 0;
+  color: theme.color("ink");
+}
+
+.subtitle {
+  @include mixins.typography("md", "regular");
+
+  margin: 0;
+  color: theme.color("ink-soft");
+}
+
+.signInHint {
+  @include mixins.typography("sm", "medium");
+
+  margin: 0;
+  padding: theme.space("md") theme.space("lg");
+  background-color: theme.color("surface-alt");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-md;
+  color: theme.color("ink");
+}
+
+.signInLink {
+  font-weight: theme.font-weight("semibold");
+  color: theme.color("ink");
+  text-decoration: underline;
+}
+
+.successBanner {
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("sm");
+  font-weight: theme.font-weight("medium");
+  margin: 0;
+  padding-block: theme.space("sm");
+  padding-inline: theme.space("md");
+  border: 1px solid theme.color("success");
+  border-radius: theme.$radius-md;
+  background-color: rgba(47, 122, 79, 0.06);
+  color: theme.color("success");
+}
+
+.group {
+  @include mixins.flex(column, flex-start, stretch, theme.space("md"));
+}
+
+.groupTitle {
+  font-family: theme.$font-family-display;
+  font-size: theme.font-size("xl");
+  font-weight: theme.font-weight("semibold");
+  line-height: theme.$line-height-heading;
+  margin: 0;
+  padding-bottom: theme.space("sm");
+  border-bottom: 1px solid theme.color("border");
+  color: theme.color("ink");
+}
+
+.cardList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: theme.space("md");
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mixins.respond-up("md") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mixins.respond-up("lg") {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// `min-width: 0` lets a long unbroken title wrap inside its grid column.
+.cardItem {
+  display: flex;
+  min-width: 0;
+}

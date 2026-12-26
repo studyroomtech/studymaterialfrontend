@@ -1,0 +1,139 @@
+// TestSeriesManager styling: the Test Series tab of the admin dashboard.
+
+@use "../../styles/theme" as theme;
+@use "../../styles/mixins" as mixins;
+@use "../TestEditor/adminTest" as admin;
+
+.page {
+  @include admin.page;
+}
+
+.container {
+  @include admin.container;
+}
+
+.header {
+  @include admin.stack("xs");
+}
+
+.title {
+  @include admin.heading("2xl");
+}
+
+.muted {
+  @include admin.muted;
+}
+
+.notice {
+  @include admin.banner("success");
+}
+
+.error {
+  @include admin.banner("danger");
+}
+
+.card {
+  @include admin.card;
+}
+
+.cardTitle {
+  @include admin.heading("lg");
+}
+
+.form {
+  @include admin.stack;
+}
+
+.actions {
+  @include admin.row;
+}
+
+.check {
+  align-self: flex-start;
+
+  @include admin.check;
+}
+
+.list {
+  @include admin.plain-list;
+  @include admin.stack;
+}
+
+.item,
+.itemOpen {
+  @include admin.stack;
+
+  padding: theme.space("sm") theme.space("md");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-sm;
+}
+
+.itemOpen {
+  border-color: theme.color("ink");
+}
+
+// A series or a test: its name and figures, its status, then its buttons.
+.row,
+.testRow {
+  @include mixins.flex(row, space-between, center, theme.space("sm"));
+
+  flex-wrap: wrap;
+}
+
+.testRow {
+  padding: theme.space("sm");
+  background-color: theme.color("paper");
+  border-radius: theme.$radius-sm;
+}
+
+.rowText {
+  @include admin.stack("xs");
+
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.rowName {
+  @include admin.heading("md");
+
+  overflow-wrap: anywhere;
+}
+
+.stats {
+  @include admin.stats;
+}
+
+.tag {
+  @include admin.tag;
+}
+
+.tagLive {
+  @include admin.tag("success");
+}
+
+.panel {
+  @include admin.stack("md");
+
+  padding-block: theme.space("sm");
+  border-block-start: 1px solid theme.color("border");
+}
+
+.panelTitle {
+  @include admin.heading("md");
+}
+
+// The Edit test link, drawn like a small secondary Button.
+.link {
+  @include mixins.typography("sm", "semibold");
+
+  padding: theme.space("xs") theme.space("sm");
+  color: theme.color("ink");
+  background-color: theme.color("surface");
+  border: 1px solid theme.color("border-dark");
+  border-radius: theme.$radius-sm;
+
+  &:hover {
+    color: theme.color("ink");
+    border-color: theme.color("ink");
+  }
+}

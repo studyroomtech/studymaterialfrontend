@@ -1,0 +1,99 @@
+// TestEditor styling: the admin editor of one test.
+
+@use "../../styles/theme" as theme;
+@use "../../styles/mixins" as mixins;
+@use "adminTest" as admin;
+
+.page {
+  @include admin.page;
+}
+
+.container {
+  @include admin.container;
+}
+
+.back {
+  @include mixins.typography("sm", "medium");
+
+  align-self: flex-start;
+  color: theme.color("ink-soft");
+  text-decoration: underline;
+
+  &:hover {
+    color: theme.color("ink");
+  }
+}
+
+.card {
+  @include admin.card;
+}
+
+.label {
+  @include admin.label;
+
+  margin: 0;
+}
+
+.titleRow {
+  @include mixins.flex(row, space-between, flex-start, theme.space("sm"));
+
+  flex-wrap: wrap;
+}
+
+.title {
+  @include admin.heading("2xl");
+
+  flex: 1 1 14rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  @include admin.muted;
+  @include admin.typed-text;
+}
+
+.tag {
+  @include admin.tag;
+}
+
+.tagLive {
+  @include admin.tag("success");
+}
+
+.stats {
+  @include admin.stats;
+}
+
+.form {
+  @include admin.stack;
+}
+
+.actions {
+  @include admin.row;
+}
+
+.notice {
+  @include admin.banner("success");
+}
+
+.error {
+  @include admin.banner("danger");
+}
+
+// The lock notice: ink text on a gold wash, with a gold bar on its edge.
+.lock {
+  @include admin.banner("ink");
+
+  background-color: rgba(theme.color("gold"), 0.14);
+  border-color: theme.color("gold");
+  border-inline-start-width: 4px;
+}
+
+.sectionsTitle {
+  @include admin.heading("xl");
+}
+
+.cardTitle {
+  @include admin.heading("lg");
+}

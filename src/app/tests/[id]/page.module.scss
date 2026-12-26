@@ -1,0 +1,185 @@
+// Styling for the test start screen — StudyForGovt.
+
+@use "../../../styles/theme" as theme;
+@use "../../../styles/mixins" as mixins;
+
+.page {
+  @include mixins.container;
+  @include mixins.flex(column, flex-start, stretch, theme.space("lg"));
+
+  max-width: 52rem;
+  padding-block: theme.space("xl");
+}
+
+.backLink {
+  align-self: flex-start;
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("sm");
+  font-weight: theme.font-weight("medium");
+  letter-spacing: 0.02em;
+  color: theme.color("ink");
+}
+
+.backLink:hover {
+  color: theme.color("gold");
+  text-decoration: underline;
+}
+
+.header {
+  @include mixins.flex(column, flex-start, stretch, theme.space("sm"));
+}
+
+.title {
+  font-size: theme.font-size("2xl");
+}
+
+.description {
+  margin: 0;
+  color: theme.color("ink-soft");
+  white-space: pre-wrap;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: theme.space("sm");
+  margin: 0;
+}
+
+.fact {
+  @include mixins.flex(column, flex-start, flex-start, theme.space("xs"));
+
+  padding: theme.space("md");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-md;
+  background-color: theme.color("surface");
+}
+
+.factLabel {
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("xs");
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: theme.color("ink-soft");
+}
+
+.factValue {
+  margin: 0;
+  font-family: theme.$font-family-display;
+  font-size: theme.font-size("xl");
+  font-weight: theme.font-weight("semibold");
+  font-variant-numeric: tabular-nums;
+  line-height: theme.$line-height-heading;
+  color: theme.color("ink");
+}
+
+.section {
+  @include mixins.flex(column, flex-start, stretch, theme.space("sm"));
+}
+
+.sectionHeading {
+  font-size: theme.font-size("lg");
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-md;
+  background-color: theme.color("surface");
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: theme.font-size("sm");
+}
+
+.table th,
+.table td {
+  padding: theme.space("sm") theme.space("md");
+  border-block-end: 1px solid theme.color("border");
+  font-weight: theme.font-weight("regular");
+  text-align: start;
+}
+
+.table thead th {
+  background-color: theme.color("surface-alt");
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("xs");
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: theme.color("ink-soft");
+}
+
+.table tbody th {
+  font-weight: theme.font-weight("medium");
+  color: theme.color("ink");
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.table .numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.note {
+  @include mixins.typography("sm", "regular");
+
+  margin: 0;
+  color: theme.color("ink-soft");
+}
+
+.rules {
+  @include mixins.flex(column, flex-start, stretch, theme.space("sm"));
+
+  margin: 0;
+}
+
+.action {
+  @include mixins.flex(column, flex-start, flex-start, theme.space("md"));
+
+  padding: theme.space("lg");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-md;
+  background-color: theme.color("surface");
+}
+
+.actionMessage {
+  margin: 0;
+}
+
+.timeLeft {
+  font-family: theme.$font-family-mono;
+  font-weight: theme.font-weight("semibold");
+  font-variant-numeric: tabular-nums;
+}
+
+// A link that reads as the primary Button (large size).
+.linkButton {
+  @include mixins.typography("md", "semibold");
+
+  display: inline-block;
+  padding: theme.space("sm") theme.space("lg");
+  border: 1px solid theme.color("ink");
+  border-radius: theme.$radius-sm;
+  background-color: theme.color("ink");
+  color: theme.color("text-inverse");
+  letter-spacing: 0.01em;
+  transition:
+    background-color theme.$transition-base,
+    border-color theme.$transition-base,
+    box-shadow theme.$transition-base;
+}
+
+.linkButton:hover {
+  border-color: theme.color("ink-2");
+  background-color: theme.color("ink-2");
+  box-shadow: theme.$shadow-md;
+  color: theme.color("text-inverse");
+}

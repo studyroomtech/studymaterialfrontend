@@ -14,6 +14,9 @@
 // outcome and update `isSubmitting`/`error` for the form's loading and error
 // states. When no token is present the request is skipped with a synthesized
 // auth error, since there is no identity to authenticate.
+//
+// `basePath` and `noun` default to a Study Material; a test series passes its
+// own route and noun so the same hook writes `/api/test-series/:id/reviews`.
 
 import { useCallback, useState } from 'react';
 
@@ -38,19 +41,21 @@ const JSON_HEADERS: Record<string, string> = {
   Accept: 'application/json',
 };
 
-/** Message surfaced when there is no signed-in identity to authenticate. */
-const MISSING_TOKEN_MESSAGE = 'You must be signed in to review this material.';
+/** The thing reviewed, as named in messages, unless the caller says otherwise. */
+const DEFAULT_REVIEW_NOUN = 'material';
 
 /** A synthesized auth error used when no token is present. */
-const missingTokenError = (): HttpError => ({
+const missingTokenError = (noun: string): HttpError => ({
   kind: HTTP_ERROR_KIND.api,
-  message: MISSING_TOKEN_MESSAGE,
+  message: `You must be signed in to review this ${noun}.`,
   status: 401,
   code: 'AUTH_REQUIRED',
 });
 
 export const useSubmitReview = (
   materialId: string | null,
+  basePath: string = API_ROUTES.material,
+  noun: string = DEFAULT_REVIEW_NOUN,
 ): UseSubmitReviewResult => {
   const { token } = useAccessToken();
 
@@ -62,22 +67,22 @@ export const useSubmitReview = (
       return null;
     }
     return buildApiUrl(
-      `${API_ROUTES.material}/${encodeURIComponent(
+      `${basePath}/${encodeURIComponent(
         materialId,
       )}/${MATERIAL_REVIEWS_ACTION}`,
     );
-  }, [materialId]);
+  }, [materialId, basePath]);
 
   const submit = useCallback(
     async ({ rating, body }: SubmitReviewValues): Promise<SubmitReviewOutcome> => {
       const url = reviewsUrl();
       if (url === null) {
-        const err = missingTokenError();
+        const err = missingTokenError(noun);
         setError(err);
         return { ok: false, error: err };
       }
       if (token === null || token.length === 0) {
-        const err = missingTokenError();
+        const err = missingTokenError(noun);
         setError(err);
         return { ok: false, error: err };
       }
@@ -106,13 +111,13 @@ export const useSubmitReview = (
       setError(result.error);
       return { ok: false, error: result.error };
     },
-    [reviewsUrl, token],
+    [reviewsUrl, token, noun],
   );
 
   const remove = useCallback(async (): Promise<DeleteReviewOutcome> => {
     const url = reviewsUrl();
     if (url === null || token === null || token.length === 0) {
-      const err = missingTokenError();
+      const err = missingTokenError(noun);
       setError(err);
       return { ok: false, error: err };
     }
@@ -134,7 +139,7 @@ export const useSubmitReview = (
     }
     setError(result.error);
     return { ok: false, error: result.error };
-  }, [reviewsUrl, token]);
+  }, [reviewsUrl, token, noun]);
 
   return { submit, remove, isSubmitting, error };
 };

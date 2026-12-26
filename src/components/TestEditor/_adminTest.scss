@@ -1,0 +1,177 @@
+// Shared look of the admin test series screens: the dashboard's Test Series
+// tab and the test editor. The values mirror StudyMaterialTab and Input so the
+// admin area reads as one. Used by the module stylesheets of TestSeriesManager,
+// TestEditor, SectionEditor, SectionForm, QuestionForm and QuestionImport.
+
+@use "../../styles/theme" as theme;
+@use "../../styles/mixins" as mixins;
+
+@mixin page {
+  min-height: 100vh;
+  padding-block: theme.space("lg");
+  background-color: theme.color("paper");
+}
+
+@mixin stack($gap: "sm") {
+  @include mixins.flex(column, flex-start, stretch, theme.space($gap));
+}
+
+// Buttons and short items side by side, wrapping on a narrow screen.
+@mixin row {
+  @include mixins.flex(row, flex-start, center, theme.space("sm"));
+
+  flex-wrap: wrap;
+}
+
+@mixin container {
+  @include stack("md");
+  @include mixins.container;
+}
+
+@mixin heading($size) {
+  font-family: theme.$font-family-display;
+  font-size: theme.font-size($size);
+  font-weight: theme.font-weight("semibold");
+  line-height: theme.$line-height-heading;
+  margin: 0;
+  color: theme.color("ink");
+}
+
+@mixin card {
+  @include stack("md");
+
+  padding: theme.space("md");
+  background-color: theme.color("surface");
+  border: 1px solid theme.color("border");
+  border-radius: theme.$radius-md;
+}
+
+// A label above a native control, spaced as the Input component spaces them.
+@mixin field {
+  @include mixins.flex(column, flex-start, stretch, 0.4375rem);
+}
+
+// A field label, as the Input component draws it.
+@mixin label {
+  font-family: theme.$font-family-mono;
+  font-size: 0.65625rem;
+  font-weight: theme.font-weight("medium");
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a6a3c;
+}
+
+// A native select, textarea or file input.
+@mixin control {
+  @include mixins.typography("sm");
+
+  width: 100%;
+  padding: theme.space("sm");
+  color: theme.color("text");
+  background-color: theme.color("surface");
+  border: 1.5px solid theme.color("border-dark");
+  border-radius: theme.$radius-sm;
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+
+  &:disabled {
+    background-color: theme.color("surface-alt");
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+// A <label> wrapping a checkbox or radio and its caption.
+@mixin check {
+  @include mixins.flex(row, flex-start, center, theme.space("xs"));
+  @include mixins.typography("sm", "medium");
+
+  color: theme.color("ink");
+  cursor: pointer;
+
+  input {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: theme.color("ink");
+  }
+}
+
+@mixin muted {
+  @include mixins.typography("sm");
+
+  margin: 0;
+  color: theme.color("ink-soft");
+}
+
+// A status banner in the given theme color: "success", "danger" or "ink".
+@mixin banner($tone) {
+  font-family: theme.$font-family-mono;
+  font-size: theme.font-size("sm");
+  font-weight: theme.font-weight("medium");
+  margin: 0;
+  padding: theme.space("sm") theme.space("md");
+  color: theme.color($tone);
+  background-color: rgba(theme.color($tone), 0.06);
+  border: 1px solid theme.color($tone);
+  border-radius: theme.$radius-sm;
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    margin-block-start: theme.space("xs");
+  }
+}
+
+// A small tag in the given theme color, such as Published or Correct.
+@mixin tag($tone: "ink-soft") {
+  flex: 0 0 auto;
+  font-family: theme.$font-family-mono;
+  font-size: 0.65625rem;
+  font-weight: theme.font-weight("semibold");
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.125rem theme.space("sm");
+  color: theme.color($tone);
+  border: 1px solid theme.color($tone);
+  border-radius: theme.$radius-sm;
+}
+
+// A <dl> of short label and value pairs, each pair wrapped in a <div>.
+@mixin stats {
+  @include mixins.flex(row, flex-start, baseline, theme.space("xs") theme.space("md"));
+
+  flex-wrap: wrap;
+  margin: 0;
+
+  div {
+    @include mixins.flex(row, flex-start, baseline, theme.space("xs"));
+  }
+
+  dt {
+    @include label;
+  }
+
+  dd {
+    @include mixins.typography("sm", "semibold");
+
+    margin: 0;
+    color: theme.color("ink");
+  }
+}
+
+@mixin plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Text an admin typed, shown with its line breaks.
+@mixin typed-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

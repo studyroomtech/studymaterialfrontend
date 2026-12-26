@@ -1,0 +1,94 @@
+// SectionEditor styling: one section card in the test editor.
+
+@use "../../styles/theme" as theme;
+@use "../../styles/mixins" as mixins;
+@use "../TestEditor/adminTest" as admin;
+
+.card {
+  @include admin.card;
+}
+
+.header {
+  @include mixins.flex(row, space-between, flex-start, theme.space("sm"));
+
+  flex-wrap: wrap;
+}
+
+.headerText {
+  @include admin.stack("xs");
+
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.label {
+  @include admin.label;
+
+  margin: 0;
+}
+
+.title {
+  @include admin.heading("lg");
+
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  @include admin.row;
+}
+
+.stats {
+  @include admin.stats;
+}
+
+.muted {
+  @include admin.muted;
+}
+
+.questions {
+  @include admin.plain-list;
+  @include admin.stack;
+}
+
+.question {
+  @include admin.stack;
+
+  padding-block-start: theme.space("sm");
+  border-block-start: 1px solid theme.color("border");
+}
+
+.typed {
+  @include admin.typed-text;
+}
+
+.options {
+  margin: 0;
+  padding-inline-start: theme.space("lg");
+  list-style: upper-alpha;
+
+  li + li {
+    margin-block-start: theme.space("xs");
+  }
+}
+
+// The correct option: heavier, green, and tagged in words.
+.correct {
+  font-weight: theme.font-weight("semibold");
+  color: theme.color("success");
+}
+
+.correctTag {
+  @include admin.tag("success");
+
+  margin-inline-start: theme.space("sm");
+}
+
+.explanation {
+  @include admin.typed-text;
+  @include mixins.typography("sm");
+
+  padding: theme.space("sm");
+  color: theme.color("ink-soft");
+  background-color: theme.color("paper");
+  border-radius: theme.$radius-sm;
+}
